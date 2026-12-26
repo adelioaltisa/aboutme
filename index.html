@@ -4,431 +4,253 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About Me - M. Adelio Altisa M.</title>
-
 <style>
-  :root {
-    --glass-bg: rgba(255, 255, 255, 0.55);
-    --glass-border: rgba(255, 255, 255, 0.6);
-    --glass-shadow: 0 8px 32px 0 rgba(37, 99, 235, 0.04);
-    --primary-color: #3b82f6;
-    --text-main: #0f172a;
-    --text-muted: #475569;
-  }
-
-  * {
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-  }
-
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
-    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0f7ff 100%);
-    color: var(--text-main);
-    min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
-  }
-
-  
-  body::before, body::after {
-    content: "";
-    position: fixed;
-    width: 450px;
-    height: 450px;
-    border-radius: 50%;
-    z-index: -1;
-    filter: blur(80px);
-    opacity: 0.55;
-  }
-  
-  body::before {
-    background: #bae6fd;
-    top: -5%;
-    left: -5%;
-  }
-  
-  body::after {
-    background: #93c5fd;
-    bottom: -5%;
-    right: -5%;
-  }
-
-  
-  nav {
-    position: fixed;
-    width: calc(100% - 40px);
-    max-width: 900px;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--glass-border);
-    padding: 14px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 1000;
-    border-radius: 20px;
-    box-shadow: var(--glass-shadow);
-  }
-
-  nav strong {
-    font-size: 1.1rem;
-    letter-spacing: -0.5px;
-    background: linear-gradient(45deg, #2563eb, #38bdf8);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  nav a {
-    margin-left: 20px;
-    text-decoration: none;
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    font-weight: 500;
-    transition: color 0.3s;
-  }
-
-  nav a:hover {
-    color: var(--primary-color);
-  }
-
-  .container {
-    padding: 120px 20px 40px;
-    max-width: 900px;
-    margin: auto;
-  }
-
-  
-  .glass-card-top {
-    background: var(--glass-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--glass-border);
-    border-radius: 24px;
-    padding: 35px;
-    box-shadow: var(--glass-shadow);
-    margin-bottom: 40px;
-  }
-
-  
-  .about-clean-section {
-    padding: 10px 15px;
-    margin-bottom: 50px;
-  }
-
-  .about-clean-section h2 {
-    font-size: 1.6rem;
-    margin-top: 0;
-    margin-bottom: 15px;
-    color: var(--text-main);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .about-clean-section h2::before {
-    content: "";
-    display: inline-block;
-    width: 5px;
-    height: 22px;
-    background: linear-gradient(#2563eb, #38bdf8);
-    border-radius: 4px;
-  }
-
-  
-  .projects-section {
-    margin-bottom: 50px;
-  }
-
-  .horizontal-scroll-container {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 20px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: 10px 5px 25px 5px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(59, 130, 246, 0.2) transparent;
-  }
-
-  
-  .horizontal-scroll-container::-webkit-scrollbar {
-    height: 8px;
-  }
-  .horizontal-scroll-container::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.01);
-    border-radius: 10px;
-  }
-  .horizontal-scroll-container::-webkit-scrollbar-thumb {
-    background: rgba(59, 130, 246, 0.2);
-    border-radius: 10px;
-    transition: background 0.3s;
-  }
-  .horizontal-scroll-container::-webkit-scrollbar-thumb:hover {
-    background: rgba(59, 130, 246, 0.35);
-  }
-
-  details {
-    flex: 0 0 290px;
-    flex-shrink: 0;
-    scroll-snap-align: start;
-    background: var(--glass-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-border);
-    border-radius: 20px;
-    box-shadow: var(--glass-shadow);
-    overflow: hidden;
-    height: max-content;
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-
-  details:hover {
-    transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.65);
-    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.06);
-  }
-
-  summary {
-    list-style: none;
-    cursor: pointer;
-    outline: none;
-    padding: 20px;
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .project-img {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin: 12px 0;
-    border: 1px solid rgba(255,255,255,0.4);
-  }
-
-  .badge-more {
-    display: inline-block;
-    font-size: 0.85rem;
-    color: var(--primary-color);
-    font-weight: 600;
-    margin-top: 5px;
-  }
-
-  
-  .details-content {
-    background: rgba(255, 255, 255, 0.45);
-    padding: 20px;
-    border-top: 1px solid var(--glass-border);
-    font-size: 0.9rem;
-  }
-
-  .btn-link {
-    display: inline-block;
-    text-decoration: none;
-    color: white;
-    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-    padding: 6px 14px;
-    border-radius: 10px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    margin-top: 8px;
-    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.15);
-    transition: all 0.2s;
-  }
-
-  .btn-link:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(59, 130, 246, 0.25);
-  }
-
-  
-  .contact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 15px;
-    margin-top: 20px;
-  }
-
-  .contact-item {
-    background: rgba(255, 255, 255, 0.5);
-    padding: 15px;
-    border-radius: 14px;
-    border: 1px solid var(--glass-border);
-    font-size: 0.95rem;
-  }
-
-  .contact-item strong {
-    display: block;
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    margin-bottom: 2px;
-  }
-
-  footer {
-    text-align: center;
-    margin-top: 40px;
-    padding: 20px 0;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-  }
+:root{--glass:rgba(255,255,255,.55);--line:rgba(255,255,255,.75);--blue:#2563eb;--sky:#38bdf8;--ink:#0f172a;--muted:#475569;--shadow:0 8px 32px rgba(37,99,235,.08)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#f0f9ff,#e0f2fe 50%,#f0f7ff);color:var(--ink);min-height:100vh;line-height:1.6}
+body::before,body::after{content:"";position:fixed;width:450px;height:450px;border-radius:50%;filter:blur(80px);opacity:.55;z-index:-1;background:#bae6fd;top:-5%;left:-5%}
+body::after{background:#93c5fd;top:auto;left:auto;bottom:-5%;right:-5%}
+nav,.glass,.card{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:940px;padding:12px 20px;border-radius:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;z-index:10}
+nav strong{color:var(--blue)}
+nav a{margin-left:16px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:first-child{margin-left:0}
+main{max-width:980px;margin:auto;padding:100px 20px 20px}
+section{margin-bottom:48px}
+.glass{border-radius:24px;padding:30px;margin-bottom:40px}
+h1{margin:0;font-size:clamp(1.8rem,6vw,2.6rem);letter-spacing:-1px;line-height:1.2}
+h2{font-size:1.6rem;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{border-radius:20px;padding:0;overflow:hidden;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(37,99,235,.14)}
+.thumb{aspect-ratio:16/9;width:100%;background:linear-gradient(135deg,#bfdbfe,#e0f2fe);display:grid;place-items:center;font-size:2.6rem;position:relative}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body b{font-size:1.1rem}
+.body span{color:var(--muted);font-size:.9rem}
+.body .status{align-self:flex-start;margin-top:auto;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600;background:#dbeafe;color:#1e40af}
+.body .live{background:#dcfce7;color:#166534}
+.body .soon{background:#e2e8f0;color:#334155}
+dialog{border:0;border-radius:24px;padding:0;width:min(520px,calc(100% - 28px));max-height:88vh;box-shadow:0 30px 70px rgba(15,23,42,.3);color:var(--ink)}
+dialog::backdrop{background:rgba(15,23,42,.4);backdrop-filter:blur(6px)}
+.pop{padding:22px}
+.pop .thumb{border-radius:14px}
+.pop h3{margin:16px 0 4px;font-size:1.4rem}
+.actions{display:flex;gap:10px;margin-top:18px}
+.btn{border:0;border-radius:12px;padding:10px 18px;font:600 .9rem inherit;font-family:inherit;text-decoration:none;cursor:pointer;background:#e2e8f0;color:var(--ink)}
+a.btn{background:var(--blue);color:#fff}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.contacts a{padding:14px 18px;border-radius:16px;text-decoration:none;color:var(--ink)}
+.contacts small{display:block;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.id-wrap{perspective:900px;max-width:560px;margin:0 auto 44px}
+.id{border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#fff,#dbeafe);border:1px solid #fff;box-shadow:0 18px 40px rgba(37,99,235,.18);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;position:relative}
+.id::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.55),transparent 55%);opacity:0;transition:opacity .4s}
+.id.tilt{transition:transform .1s linear}
+.id.tilt::after{opacity:1}
+.id-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;padding:10px 18px;color:#fff;background:linear-gradient(90deg,#1d4ed8,#38bdf8);font-size:.9rem}
+.id-main{display:flex;gap:16px;padding:18px}
+.photo{flex:0 0 28%;aspect-ratio:3/4;align-self:flex-start;border-radius:12px;background:#bfdbfe;color:#1e40af;display:grid;place-items:center;font-size:1.6rem;font-weight:700;position:relative;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.id-info{min-width:0}
+.id h1{font-size:clamp(1.1rem,4.5vw,1.6rem);margin-bottom:8px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:.85rem}
+dt{color:var(--muted)}
+dd{margin:0;font-weight:600}
+.reveal{opacity:0}
+.reveal.in{opacity:1;animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;translate:0 24px}}
+dialog[open]{animation:pop .4s cubic-bezier(.2,.9,.25,1.1)}
+dialog[open]::backdrop{animation:fade .4s ease}
+dialog.closing{animation:pop .22s ease-in reverse forwards}
+dialog.closing::backdrop{animation:fade .22s ease reverse forwards}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.92)}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.id{transition:none}.id{transform:none}.reveal{opacity:1}.reveal.in,dialog[open],dialog[open]::backdrop{animation:none}}
 </style>
 </head>
-
 <body>
-
 <nav>
   <strong>adelioueo</strong>
-  <div>
-    <a href="#about">Tentang</a>
-    <a href="#projects">Karya</a>
-    <a href="#contact">Kontak</a>
-  </div>
+  <div><a href="#about">Tentang</a><a href="#projects">Karya</a><a href="#contact">Kontak</a></div>
 </nav>
 
-<div class="container">
-
-  
-  <header class="glass-card-top">
-    <h1 style="margin: 0 0 6px 0; font-size: 2.2rem; letter-spacing: -0.5px;">M. Adelio Altisa M.</h1>
-    <p style="margin: 0; color: var(--text-muted); font-weight: 500;">Siswa SMA • Developer • OS Enthusiast</p>
+<main>
+  <header class="id-wrap reveal">
+    <div class="id" id="idCard">
+      <div class="id-top"><b>Kartu Pelajar Developer</b><span>adelioueo</span></div>
+      <div class="id-main">
+        <div class="photo">MA<img src="foto.png" alt="Foto Adelio" onerror="this.remove()"></div>
+        <div class="id-info">
+          <h1>M. Adelio Altisa M.</h1>
+          <dl>
+            <dt>Panggilan</dt><dd>Adelio</dd>
+            <dt>Sekolah</dt><dd>SMA Negeri 1 Kudus</dd>
+            <dt>Kelas</dt><dd>11</dd>
+            <dt>Minat</dt><dd>Developer, OS Enthusiast</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
   </header>
 
-  
-  <section id="about" class="about-clean-section">
+  <section id="about">
     <h2>Tentang Saya</h2>
-    <p style="line-height: 1.6; margin-top: 0;">Singkat saja, nama lengkap saya tertera diatas tuu dan saya biasa dipanggil Adelio di lingkungan saya, yap itu panggilan formal universal (klo panggilan khusus sebaiknya jgn dicari tau, aneh2 semua jir??)</p>
-    <p style="line-height: 1.6;">Saat ini saya sedang menempuh pendidikan di salah satu SMA yang ada di Kota Kudus, yakni SMA Negeri 1 Kudus sebagai siswa kelas 11.</p>
-    <p style="line-height: 1.6; margin-bottom: 0;">Untuk bakat dan minat lebih mengarah kepada bidang IT (Information Technology) and yeah, halaman yg anda lihat saat ini adalah hasil kegabutan saya saat libur ramadhan. btw info ps let</p>
+    <p>Singkat saja, nama lengkap saya tertera diatas tuu dan saya biasa dipanggil Adelio di lingkungan saya, yap itu panggilan formal universal (klo panggilan khusus sebaiknya jgn dicari tau, aneh2 semua jir??)</p>
+    <p>Saat ini saya sedang menempuh pendidikan di salah satu SMA yang ada di Kota Kudus, yakni SMA Negeri 1 Kudus sebagai siswa kelas 11.</p>
+    <p>Untuk bakat dan minat lebih mengarah kepada bidang IT (Information Technology) and yeah, halaman yg anda lihat saat ini adalah hasil kegabutan saya saat libur ramadhan. btw info ps let</p>
   </section>
 
-  
-  <section id="projects" class="projects-section">
-    <h2 style="padding-left: 15px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
-      Kreasi Saya
-    </h2>
-
-    <div class="horizontal-scroll-container">
-      
-      <!-- Card Proyek 1 -->
-      <details>
-        <summary>
-          <h3 style="margin: 0; font-size: 1.15rem;">MiniCode Studio</h3>
-          <img src="gambar1.png" alt="MiniCode Studio" class="project-img">
-          <p style="margin: 0; color: var(--text-muted); font-size: 0.85rem; line-height: 1.4;">Aplikasi pertama yg saya buat dlm waktu hanya sekitar 3 jam 😋.</p>
-          <span class="badge-more">Klik untuk detail →</span>
-        </summary>
-        <div class="details-content">
-          <p style="line-height: 1.5; margin-top: 0;">Memungkinkan pengetikan/coding semacam VSCode Studio tapi dengan size ringan. Memiliki Code Editor & Text Editor.</p>
-          <p style="line-height: 1.5;">Mendukung semua format file teks seperti .txt, .py, dll.</p>
-          <a href="https://minixz.itch.io/minicode-studio" target="_blank" class="btn-link">Download</a>
-        </div>
-      </details>
-
-      
-      <details>
-        <summary>
-          <h3 style="margin: 0; font-size: 1.15rem;">Simple Dock</h3>
-          <img src="gambar2.png" alt="Simple Dock" class="project-img">
-          <p style="margin: 0; color: var(--text-muted); font-size: 0.85rem; line-height: 1.4;">Manfaatkan HP lama kamu jadi Smart Display estetik.</p>
-          <span class="badge-more">Klik untuk detail →</span>
-        </summary>
-        <div class="details-content">
-          <p style="line-height: 1.5; margin-top: 0;">Menampilkan jam, tanggal, EPN, baterai, volume, dan intensitas cahaya. Terintegrasi WebView musik YouTube Music.</p>
-          <p style="line-height: 1.5;">Dilengkapi fitur Anti Burn-In untuk layar AMOLED/OLED agar pixel tidak overheat.</p>
-          <a href="#" class="btn-link" style="background: #64748b; cursor: not-allowed;">Belum up</a>
-        </div>
-      </details>
-
-      <details>
-        <summary>
-          <h3 style="margin: 0; font-size: 1.15rem;">MyDuitGue</h3>
-          <img src="IMG_20260927_205320.jpg" alt="Simple Dock" class="project-img">
-          <p style="margin: 0; color: var(--text-muted); font-size: 0.85rem; line-height: 1.4;">Aplikasi pencatat keuangan sehari-hari dan masa depan.</p>
-          <span class="badge-more">Klik untuk detail →</span>
-        </summary>
-        <div class="details-content">
-          <p style="line-height: 1.5; margin-top: 0;">Aplikasi berbasis website (PWA) yang dapat membantu dalam mencatat pemasukan/pengeluaran keuangan Anda sehari-hari dengan mudah dan praktis. Dilengkapi fitur algoritma pencatat pengeluaran instan, pemantau dana darurat dan masa depan, pemantau tabungan, wishlist, dll. </p>
-          <a href="https://myduitgue.github.io/mdg" class="btn-link" ; cursor: not-allowed;">Kunjungi Web</a>
-        </div>
-      </details>
-      
-      <details>
-        <summary>
-          <h3 style="margin: 0; font-size: 1.15rem;">Minhy OS</h3>
-          <img src="20260217_122652.png" alt="Minhy OS" class="project-img">
-          <p style="margin: 0; color: var(--text-muted); font-size: 0.85rem; line-height: 1.4;">Sistem operasi berbasis Debian Linux konsep Hybrid.</p>
-          <span class="badge-more">Klik untuk detail →</span>
-        </summary>
-        <div class="details-content">
-          <p style="line-height: 1.5; margin-top: 0;">Mendukung jalannya aplikasi Windows (.exe, .msi) dan Linux (.deb) secara native.</p>
-          <p style="line-height: 1.5;">Dilengkapi Hybrid Power Plan, Controlled Hybrid CPU Management, dan WiH Control Panel.</p>
-          <a href="https://minhyos-doc.blogspot.com/?m=1" target="_blank" class="btn-link">Lihat Progress</a>
-        </div>
-      </details>
-
-      <details>
-        <summary>
-          <h3 style="margin: 0; font-size: 1.15rem;">Wayahe Sinau</h3>
-          <img src="20260217_122652.png" alt="Minhy OS" class="project-img">
-          <p style="margin: 0; color: var(--text-muted); font-size: 0.85rem; line-height: 1.4;">Pengingat tugas, pencari materi, belajar, semua dalam satu platform.</p>
-          <span class="badge-more">Klik untuk detail →</span>
-        </summary>
-        <div class="details-content">
-          <p style="line-height: 1.5; margin-top: 0;">Platform Aplikasi Berbasis Website yang dapat membantu siswa mengingatkan tugas sekolah berdasar kalender real-time, mengerjakan tugas, memahami dan mencari materi instan, belajar, corat coret, dll. dalam satu platform! Built-in AI jg btw,,</p>
-          <a href="https://wayahesinau-student-module-305989802113.asia-southeast1.run.app/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAb21jcAUl-TlleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABpwvKIwA7D58wjrHrjNm9Klgrvbx3O_fAYKorR2xM0BIaaH3NO_EhxLztpLPp_aem_TE0V5_sG0fKTzRSDLl_B-Q" target="_blank" class="btn-link">Kunjungi Web</a>
-        </div>
-      </details>
-      
-      <!-- Card Proyek 4 -->
-      <details>
-        <summary>
-          <h3 style="margin: 0; font-size: 1.15rem;">YouTube Channel</h3>
-          <p style="margin: 12px 0 0 0; color: var(--text-muted); font-size: 0.85rem; line-height: 1.4;">Membuat konten seputar tutorial game dan pembahasannya.</p>
-          <span class="badge-more">Klik untuk detail →</span>
-        </summary>
-        <div class="details-content">
-          <p style="line-height: 1.5; margin-top: 0;">ntah, jrg upload</p>
-          <a href="#" class="btn-link">Kunjungi Channel</a>
-        </div>
-      </details>
-
-    </div>
+  <section id="projects">
+    <h2>Kreasi Saya</h2>
+    <div class="grid" id="grid"></div>
   </section>
 
-  
-  <section id="contact" class="about-clean-section" style="margin-top: 40px;">
+  <section id="contact">
     <h2>Kontak</h2>
-    <div class="contact-grid">
-      <div class="contact-item">
-        <strong>Instagram</strong>
-        @adelioueo
-      </div>
-      <div class="contact-item">
-        <strong>TikTok</strong>
-        @adelyow
-      </div>
-      <div class="contact-item">
-        <strong>YouTube</strong>
-        @Minixz2
-      </div>
+    <div class="contacts">
+      <a class="glass" style="margin:0" href="https://www.instagram.com/adelioueo" target="_blank" rel="noopener"><small>Instagram</small>@adelioueo</a>
+      <a class="glass" style="margin:0" href="https://www.tiktok.com/@adelyow" target="_blank" rel="noopener"><small>TikTok</small>@adelyow</a>
+      <a class="glass" style="margin:0" href="https://www.youtube.com/@Minixz2" target="_blank" rel="noopener"><small>YouTube</small>@Minixz2</a>
     </div>
   </section>
 
-  <footer>
-    © 2026 Adelio nak meletop — About Me Portfolio
-  </footer>
+  <footer>© 2026 Adelio nak meletop — About Me Portfolio</footer>
+</main>
 
-</div>
+<dialog id="modal" aria-labelledby="mTitle">
+  <div class="pop">
+    <div class="thumb" id="mThumb"></div>
+    <h3 id="mTitle"></h3>
+    <div id="mDesc"></div>
+    <div class="actions" id="mActions"></div>
+  </div>
+</dialog>
 
+<script>
+// Tambah proyek baru cukup di sini
+const projects = [
+  {name:"MiniCode Studio", icon:"💻", img:"gambar1.png", status:"Bisa diunduh", type:"live",
+   short:"Aplikasi pertama yg saya buat dlm waktu hanya sekitar 3 jam 😋.",
+   desc:["Memungkinkan pengetikan/coding semacam VSCode Studio tapi dengan size ringan. Memiliki Code Editor & Text Editor.","Mendukung semua format file teks seperti .txt, .py, dll."],
+   link:"https://minixz.itch.io/minicode-studio", label:"Download"},
+  {name:"Simple Dock", icon:"🕒", img:"gambar2.png", status:"Belum up", type:"soon",
+   short:"Manfaatkan HP lama kamu jadi Smart Display estetik.",
+   desc:["Menampilkan jam, tanggal, EPN, baterai, volume, dan intensitas cahaya. Terintegrasi WebView musik YouTube Music.","Dilengkapi fitur Anti Burn-In untuk layar AMOLED/OLED agar pixel tidak overheat."]},
+  {name:"MyDuitGue", icon:"💰", img:"IMG_20260927_205320.jpg", status:"Live", type:"live",
+   short:"Aplikasi pencatat keuangan sehari-hari dan masa depan.",
+   desc:["Aplikasi berbasis website (PWA) yang dapat membantu dalam mencatat pemasukan/pengeluaran keuangan Anda sehari-hari dengan mudah dan praktis. Dilengkapi fitur algoritma pencatat pengeluaran instan, pemantau dana darurat dan masa depan, pemantau tabungan, wishlist, dll."],
+   link:"https://myduitgue.github.io/mdg", label:"Kunjungi Web"},
+  {name:"Minhy OS", icon:"🐧", img:"20260217_122652.png", status:"Dalam pengembangan",
+   short:"Sistem operasi berbasis Debian Linux konsep Hybrid.",
+   desc:["Mendukung jalannya aplikasi Windows (.exe, .msi) dan Linux (.deb) secara native.","Dilengkapi Hybrid Power Plan, Controlled Hybrid CPU Management, dan WiH Control Panel."],
+   link:"https://minhyos-doc.blogspot.com/?m=1", label:"Lihat Progress"},
+  {name:"Wayahe Sinau", icon:"📚", img:"20260217_122652.png", status:"Live", type:"live",
+   short:"Pengingat tugas, pencari materi, belajar, semua dalam satu platform.",
+   desc:["Platform Aplikasi Berbasis Website yang dapat membantu siswa mengingatkan tugas sekolah berdasar kalender real-time, mengerjakan tugas, memahami dan mencari materi instan, belajar, corat coret, dll. dalam satu platform! Built-in AI jg btw,,"],
+   link:"https://wayahesinau-student-module-305989802113.asia-southeast1.run.app/", label:"Kunjungi Web"},
+  {name:"Watch AiO Web App", icon:"⌚", img:"watch-aio.png", status:"Segera hadir", type:"soon",
+   short:"Aplikasi web all-in-one khusus untuk layar jam tangan bulat.",
+   desc:["Watch AiO Web App adalah aplikasi web interaktif yang dirancang khusus untuk layar jam tangan bulat (Galaxy Watch, Pixel Watch, dll.) dengan navigasi gulir vertikal bergaya focus-zoom pada menu tengah serta kontrol ukuran teks yang dapat disesuaikan langsung di layar.","Aplikasi ini menyatukan beberapa utilitas harian seperti Notes, Calculator, Converter, YT Searcher, dan banyak lagi."]},
+  {name:"YouTube Channel", icon:"▶️", status:"Jarang upload",
+   short:"Membuat konten seputar tutorial game dan pembahasannya.",
+   desc:["ntah, jrg upload"],
+   link:"https://www.youtube.com/@Minixz2", label:"Kunjungi Channel"}
+];
+
+const $ = id => document.getElementById(id);
+// Kalau gambar gagal dimuat, ikon yang tampil
+const thumb = p => p.icon + (p.img ? `<img src="${p.img}" alt="${p.name}" onerror="this.remove()">` : "");
+
+projects.forEach(p => {
+  const c = document.createElement("button");
+  c.type = "button";
+  c.className = "card";
+  c.innerHTML = `<span class="thumb">${thumb(p)}</span><span class="body"><b>${p.name}</b><span>${p.short}</span><span class="status ${p.type||""}">${p.status}</span></span>`;
+  c.onclick = () => {
+    $("mThumb").innerHTML = thumb(p);
+    $("mTitle").textContent = p.name;
+    $("mDesc").innerHTML = p.desc.map(t => `<p>${t}</p>`).join("");
+    $("mActions").innerHTML = (p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">${p.label}</a>` : "") + `<button class="btn" onclick="closeModal()">Tutup</button>`;
+    $("modal").showModal();
+  };
+  $("grid").appendChild(c);
+});
+
+// Klik area luar untuk menutup
+$("modal").onclick = e => { if (e.target === $("modal")) closeModal(); };
+$("modal").addEventListener("cancel", e => { e.preventDefault(); closeModal(); });
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function closeModal(){
+  const m = $("modal");
+  if (calm) return m.close();
+  if (m.classList.contains("closing")) return;
+  m.classList.add("closing");
+  setTimeout(() => { m.close(); m.classList.remove("closing"); }, 220);
+}
+
+// Muncul halus saat di-scroll
+document.querySelectorAll("main section, footer").forEach(el => { if (el.id !== "projects") el.classList.add("reveal"); });
+document.querySelectorAll("#projects h2, .card").forEach((el, i) => { el.classList.add("reveal"); el.style.setProperty("--d", (i % 3) * 0.08 + "s"); });
+const io = new IntersectionObserver(list => list.forEach(x => {
+  if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); }
+}), {threshold: 0.1});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// ID card miring 3D
+const card = $("idCard");
+function tilt(e){
+  if (calm) return;
+  const r = card.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  card.classList.add("tilt");
+  card.style.setProperty("--ry", (x - 0.5) * 16 + "deg");
+  card.style.setProperty("--rx", (0.5 - y) * 16 + "deg");
+  card.style.setProperty("--x", x * 100 + "%");
+  card.style.setProperty("--y", y * 100 + "%");
+}
+function flat(){ card.classList.remove("tilt"); card.style.removeProperty("--rx"); card.style.removeProperty("--ry"); }
+card.addEventListener("pointermove", tilt);
+card.addEventListener("pointerdown", tilt);
+["pointerleave","pointerup","pointercancel"].forEach(n => card.addEventListener(n, flat));
+
+// Miring mengikuti gerakan HP (giroskop)
+let base = null, touching = false;
+card.addEventListener("pointerdown", () => touching = true);
+["pointerup","pointercancel","pointerleave"].forEach(n => card.addEventListener(n, () => touching = false));
+const clamp = v => Math.max(-12, Math.min(12, v));
+function gyro(e){
+  if (touching || e.beta === null || e.gamma === null) return;
+  const angle = screen.orientation ? screen.orientation.angle : 0;
+  let x = e.gamma, y = e.beta;
+  if (angle === 90) [x, y] = [e.beta, -e.gamma];
+  if (angle === 270) [x, y] = [-e.beta, e.gamma];
+  if (!base) base = {x, y};
+  // titik nol pelan-pelan menyesuaikan posisi pegang
+  base.x += (x - base.x) * 0.02;
+  base.y += (y - base.y) * 0.02;
+  card.classList.add("tilt");
+  card.style.setProperty("--ry", clamp((x - base.x) * 0.6) + "deg");
+  card.style.setProperty("--rx", clamp((base.y - y) * 0.6) + "deg");
+  card.style.setProperty("--x", 50 + clamp(x - base.x) * 3 + "%");
+  card.style.setProperty("--y", 50 + clamp(y - base.y) * 3 + "%");
+}
+if (!calm && window.DeviceOrientationEvent) {
+  if (typeof DeviceOrientationEvent.requestPermission === "function") {
+    // iPhone: izin harus diminta lewat ketukan
+    card.addEventListener("click", () => {
+      DeviceOrientationEvent.requestPermission()
+        .then(r => { if (r === "granted") addEventListener("deviceorientation", gyro); })
+        .catch(() => {});
+    }, {once: true});
+  } else {
+    addEventListener("deviceorientation", gyro);
+  }
+}
+</script>
 </body>
-            </html>
-  
+</html>
