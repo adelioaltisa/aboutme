@@ -22,8 +22,8 @@ section{margin-bottom:48px}
 h1{margin:0;font-size:clamp(1.8rem,6vw,2.6rem);letter-spacing:-1px;line-height:1.2}
 h2{font-size:1.6rem;margin:0 0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
-.card{border-radius:20px;padding:0;overflow:hidden;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(37,99,235,.14)}
+.card{border-radius:20px;padding:0;overflow:hidden;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;touch-action:pan-y;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s linear,translate .2s,box-shadow .2s}
+.card:hover{translate:0 -4px;box-shadow:0 14px 30px rgba(37,99,235,.14)}
 .thumb{aspect-ratio:16/9;width:100%;background:linear-gradient(135deg,#bfdbfe,#e0f2fe);display:grid;place-items:center;font-size:2.6rem;position:relative}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -68,7 +68,7 @@ dialog.closing{animation:pop .22s ease-in reverse forwards}
 dialog.closing::backdrop{animation:fade .22s ease reverse forwards}
 @keyframes pop{from{opacity:0;transform:translateY(30px) scale(.92)}}
 @keyframes fade{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.id{transition:none}.id{transform:none}.reveal{opacity:1}.reveal.in,dialog[open],dialog[open]::backdrop{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.id{transition:none}.card,.id{transform:none}.reveal{opacity:1}.reveal.in,dialog[open],dialog[open]::backdrop{animation:none}}
 </style>
 </head>
 <body>
@@ -201,27 +201,32 @@ const io = new IntersectionObserver(list => list.forEach(x => {
 }), {threshold: 0.1});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-// ID card miring 3D
+// ID card dan kartu proyek miring 3D (pop-up tidak ikut)
 const card = $("idCard");
-function tilt(e){
-  if (calm) return;
-  const r = card.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-  card.classList.add("tilt");
-  card.style.setProperty("--ry", (x - 0.5) * 16 + "deg");
-  card.style.setProperty("--rx", (0.5 - y) * 16 + "deg");
-  card.style.setProperty("--x", x * 100 + "%");
-  card.style.setProperty("--y", y * 100 + "%");
+const tilters = [card, ...document.querySelectorAll(".card")];
+let touching = false;
+function setTilt(el, rx, ry, x, y){
+  el.style.setProperty("--rx", rx + "deg");
+  el.style.setProperty("--ry", ry + "deg");
+  el.style.setProperty("--x", x + "%");
+  el.style.setProperty("--y", y + "%");
 }
-function flat(){ card.classList.remove("tilt"); card.style.removeProperty("--rx"); card.style.removeProperty("--ry"); }
-card.addEventListener("pointermove", tilt);
-card.addEventListener("pointerdown", tilt);
-["pointerleave","pointerup","pointercancel"].forEach(n => card.addEventListener(n, flat));
+tilters.forEach(el => {
+  function tilt(e){
+    if (calm) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.classList.add("tilt");
+    setTilt(el, (0.5 - y) * 14, (x - 0.5) * 14, x * 100, y * 100);
+  }
+  function flat(){ touching = false; el.classList.remove("tilt"); setTilt(el, 0, 0, 50, 50); }
+  el.addEventListener("pointermove", tilt);
+  el.addEventListener("pointerdown", e => { touching = true; tilt(e); });
+  ["pointerleave","pointerup","pointercancel"].forEach(n => el.addEventListener(n, flat));
+});
 
 // Miring mengikuti gerakan HP (giroskop)
-let base = null, touching = false;
-card.addEventListener("pointerdown", () => touching = true);
-["pointerup","pointercancel","pointerleave"].forEach(n => card.addEventListener(n, () => touching = false));
+let base = null;
 const clamp = v => Math.max(-12, Math.min(12, v));
 function gyro(e){
   if (touching || e.beta === null || e.gamma === null) return;
@@ -233,16 +238,16 @@ function gyro(e){
   // titik nol pelan-pelan menyesuaikan posisi pegang
   base.x += (x - base.x) * 0.02;
   base.y += (y - base.y) * 0.02;
-  card.classList.add("tilt");
-  card.style.setProperty("--ry", clamp((x - base.x) * 0.6) + "deg");
-  card.style.setProperty("--rx", clamp((base.y - y) * 0.6) + "deg");
-  card.style.setProperty("--x", 50 + clamp(x - base.x) * 3 + "%");
-  card.style.setProperty("--y", 50 + clamp(y - base.y) * 3 + "%");
+  const rx = clamp((base.y - y) * 0.6), ry = clamp((x - base.x) * 0.6);
+  tilters.forEach(el => {
+    el.classList.add("tilt");
+    setTilt(el, rx, ry, 50 + ry * 3, 50 - rx * 3);
+  });
 }
 if (!calm && window.DeviceOrientationEvent) {
   if (typeof DeviceOrientationEvent.requestPermission === "function") {
     // iPhone: izin harus diminta lewat ketukan
-    card.addEventListener("click", () => {
+    document.addEventListener("click", () => {
       DeviceOrientationEvent.requestPermission()
         .then(r => { if (r === "granted") addEventListener("deviceorientation", gyro); })
         .catch(() => {});
